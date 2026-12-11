@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shwe Zay — Business Development Idea Portal</title>
+  <link id="faviconLink" rel="icon" type="image/jpeg" href="favicon.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans Myanmar"', 'system-ui', 'sans-serif'],
+            myanmar: ['"Noto Sans Myanmar"', '"Inter"', 'sans-serif'],
+          },
+          colors: {
+            shwe: {
+              emerald: '#111111',
+              emeraldMid: '#262626',
+              emeraldSoft: '#F3F4F6',
+              gold: '#D49B1A',
+              goldLight: '#FFFFFF',
+              goldDark: '#7A590C',
+              ivory: '#FFFFFF',
+              sand: '#F5F5F5',
+              ink: '#111111',
+              muted: '#111111',
+              line: '#E5E5E5',
+            },
+          },
+          boxShadow: {
+            card: '0 8px 24px -8px rgba(17, 17, 17, 0.08), 0 2px 6px -1px rgba(17, 17, 17, 0.04)',
+            soft: '0 3px 12px -4px rgba(17, 17, 17, 0.06)',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FFFFFF;
+      color: #111111;
+      font-family: 'Inter', 'Noto Sans Myanmar', system-ui, sans-serif;
+      line-height: 1.65;
+    }
+
+    /* Smart layered golden header backdrop with subtle geometric sheen & diagonal light rays */
+    .shwe-hero-bg {
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(120deg, rgba(255, 236, 179, 0.22) 0%, rgba(255, 236, 179, 0.04) 36%, transparent 62%),
+        radial-gradient(circle at 86% 18%, rgba(255, 224, 130, 0.36), transparent 44%),
+        radial-gradient(circle at 14% 88%, rgba(94, 67, 7, 0.42), transparent 48%),
+        linear-gradient(135deg, #6A4C08 0%, #B48214 48%, #D49B1A 82%, #7A590C 100%);
+    }
+
+    .shwe-hero-bg::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(115deg, transparent 22%, rgba(255, 255, 255, 0.11) 23%, rgba(255, 255, 255, 0.03) 29%, transparent 30%),
+        linear-gradient(115deg, transparent 58%, rgba(255, 248, 220, 0.12) 59%, rgba(255, 248, 220, 0.02) 66%, transparent 67%),
+        radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 24px 24px;
+    }
+
+    .shwe-hero-bg > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .category-card {
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .category-card:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Smooth drawer & modal reveal */
+    .panel-enter {
+      animation: fadeSlideUp 0.22s ease-out forwards;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-shwe-ivory text-shwe-ink antialiased selection:bg-shwe-gold/25 selection:text-shwe-emerald">
+
+  <!-- Top Navigation & Brand Hero -->
+  <header class="shwe-hero-bg text-white border-b border-amber-200/40">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-10 sm:pb-12">
+      <!-- Top Bar -->
+      <div class="flex items-center justify-between gap-2 sm:gap-3 pb-6 border-b border-white/15">
+        <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-black border border-amber-200/60 flex items-center justify-center shadow-inner shrink-0 overflow-hidden">
+            <img
+              id="headerLogoImg"
+              src="favicon.png"
+              alt="Shwe Zay Logo"
+              class="w-full h-full object-cover rounded-full"
+            />
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span id="brandNameDisplay" class="font-bold tracking-tight text-base sm:text-xl text-white truncate">Shwe Zay</span>
+              <span id="brandBadgeDisplay" class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-white/15 text-amber-50 border border-amber-200/30">
+                Private Sheet Intake
+              </span>
+            </div>
+            <p class="text-[11px] sm:text-xs text-amber-50/90 truncate" data-i18n="brandSubtitle">
+              Employee Business Development Idea Portal
+            </p>
+          </div>
+        </div>
+
+        <!-- Language Switcher -->
+        <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+          <div class="inline-flex rounded-xl bg-black/25 p-1 border border-amber-200/30" role="group" aria-label="Language Mode">
+            <button
+              type="button"
+              id="langBtnEn"
+              onclick="setLanguageMode('en')"
+              class="px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-[#FFF8F3] text-[#7A590C] shadow-sm cursor-pointer"
+            >
+              EN
+            </button>
+            <button
+              type="button"
+              id="langBtnMy"
+              onclick="setLanguageMode('my')"
+              class="px-3 py-1.5 rounded-lg text-xs font-medium text-amber-50 hover:text-white transition cursor-pointer"
+            >
+              မြန်မာ
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Headline -->
+      <div class="pt-7 max-w-3xl">
+        <h1 class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white leading-snug" data-i18n="heroTitle">
+          Share Your Ideas to Grow Shwe Zay
+        </h1>
+        <p class="mt-2.5 text-sm sm:text-base text-amber-50/95 leading-relaxed" data-i18n="heroSubtitle">
+          Spot a sales opportunity, a smoother internal workflow, or a better customer experience? Submit one idea per entry—you can submit multiple ideas across Offer, System, and Service without opening the master sheet.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 mt-6 pb-14 space-y-7">
+
+    <!-- Step 1: Three Category Guide Cards -->
+    <section aria-labelledby="categoriesHeading" class="space-y-3.5">
+      <div class="bg-[#f4f4f2] text-[#111111] rounded-2xl p-4 sm:p-5 border border-[#e5e7eb] shadow-soft flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <h2 id="categoriesHeading" class="text-lg sm:text-xl font-bold text-[#111111]" data-i18n="categoriesTitle">
+            1. Choose Your Idea Category
+          </h2>
+          <p class="text-xs sm:text-sm text-[#111111]/80 mt-0.5" data-i18n="categoriesSubtitle">
+            Tap a card to select it below. One employee can submit multiple ideas across all three categories.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <!-- OFFER CARD -->
+        <button
+          type="button"
+          id="card-Offer"
+          onclick="selectCategory('Offer')"
+          class="category-card text-left bg-white rounded-2xl p-5 border-2 border-shwe-line shadow-soft hover:border-[#D49B1A] focus:outline-none focus:ring-2 focus:ring-[#D49B1A]/50 cursor-pointer flex flex-col justify-between"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#F7ECDF] text-[#7A590C] border border-[#D49B1A]/40">
+                <span class="w-2 h-2 rounded-full bg-[#B48214]"></span>
+                <span data-i18n="offerPill">OFFER</span>
+              </span>
+              <span id="badge-Offer" class="text-xs font-semibold text-[#111111]/70" data-i18n="cardSelectLabel">Select</span>
+            </div>
+            <h3 class="text-base font-bold text-[#111111]" data-i18n="offerHeading">
+              Offer
+            </h3>
+            <p class="text-xs font-semibold text-[#B48214] mt-0.5" data-i18n="offerSub">
+              Products, Bundles &amp; Pricing
+            </p>
+            <p class="mt-2.5 text-xs sm:text-sm text-[#111111]/80 leading-relaxed" data-i18n="offerDesc">
+              New items, combo packages, subscriptions, promotions, or ways to attract buyers and increase revenue.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-shwe-line/70 text-[11px] text-[#111111]/80 font-medium" data-i18n="offerEx">
+            Ex: Combo deals, loyalty tiers, seasonal promos
+          </div>
+        </button>
+
+        <!-- SYSTEM CARD -->
+        <button
+          type="button"
+          id="card-System"
+          onclick="selectCategory('System')"
+          class="category-card text-left bg-white rounded-2xl p-5 border-2 border-shwe-line shadow-soft hover:border-[#B48214] focus:outline-none focus:ring-2 focus:ring-[#B48214]/40 cursor-pointer flex flex-col justify-between"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#F7ECDF] text-[#7A590C] border border-[#B48214]/40">
+                <span class="w-2 h-2 rounded-full bg-[#7A590C]"></span>
+                <span data-i18n="systemPill">SYSTEM</span>
+              </span>
+              <span id="badge-System" class="text-xs font-semibold text-[#111111]/70" data-i18n="cardSelectLabel">Select</span>
+            </div>
+            <h3 class="text-base font-bold text-[#111111]" data-i18n="systemHeading">
+              System
+            </h3>
+            <p class="text-xs font-semibold text-[#B48214] mt-0.5" data-i18n="systemSub">
+              Workflows &amp; Tools
+            </p>
+            <p class="mt-2.5 text-xs sm:text-sm text-[#111111]/80 leading-relaxed" data-i18n="systemDesc">
+              Internal processes, templates, SOPs, inventory/order tracking, or automation that saves time and cuts errors.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-shwe-line/70 text-[11px] text-[#111111]/80 font-medium" data-i18n="systemEx">
+            Ex: Faster order checklist, stock alerts, templates
+          </div>
+        </button>
+
+        <!-- SERVICE CARD -->
+        <button
+          type="button"
+          id="card-Service"
+          onclick="selectCategory('Service')"
+          class="category-card text-left bg-white rounded-2xl p-5 border-2 border-shwe-line shadow-soft hover:border-[#7A590C] focus:outline-none focus:ring-2 focus:ring-[#7A590C]/40 cursor-pointer flex flex-col justify-between"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#F7ECDF] text-[#7A590C] border border-[#7A590C]/35">
+                <span class="w-2 h-2 rounded-full bg-[#D49B1A]"></span>
+                <span data-i18n="servicePill">SERVICE</span>
+              </span>
+              <span id="badge-Service" class="text-xs font-semibold text-[#111111]/70" data-i18n="cardSelectLabel">Select</span>
+            </div>
+            <h3 class="text-base font-bold text-[#111111]" data-i18n="serviceHeading">
+              Service
+            </h3>
+            <p class="text-xs font-semibold text-[#B48214] mt-0.5" data-i18n="serviceSub">
+              Customer Experience &amp; Care
+            </p>
+            <p class="mt-2.5 text-xs sm:text-sm text-[#111111]/80 leading-relaxed" data-i18n="serviceDesc">
+              How we communicate, assist, deliver, and follow up with customers so they feel valued and come back.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-shwe-line/70 text-[11px] text-[#111111]/80 font-medium" data-i18n="serviceEx">
+            Ex: Quicker reply flow, helpful guidance, follow-up
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- Step 2: Idea Submission Form -->
+    <section aria-labelledby="formHeading" class="bg-white rounded-3xl border border-shwe-line shadow-card p-5 sm:p-8 text-[#111111]">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-6 border-b border-shwe-line">
+        <div>
+          <h2 id="formHeading" class="text-lg sm:text-xl font-bold text-[#111111]" data-i18n="formTitle">
+            2. Submit Your Idea
+          </h2>
+          <p class="text-xs sm:text-sm text-[#111111]/80 mt-0.5" data-i18n="formSubtitle">
+            Fields marked with * are required. Write cleanly in your selected language.
+          </p>
+        </div>
+        <div class="text-xs font-semibold px-3 py-1.5 rounded-xl bg-[#FFF8F3] border border-shwe-line text-[#7A590C] shrink-0 self-start sm:self-auto">
+          <span data-i18n="nextIdLabel">Next Idea ID:</span> <span id="previewIdeaId" class="font-mono font-bold">SZF24653F</span>
+        </div>
+      </div>
+
+      <form id="ideaForm" onsubmit="handleFormSubmit(event)" class="mt-6 space-y-6" novalidate>
+
+        <!-- Anonymous Toggle + Employee Name & Department -->
+        <div class="bg-[#FFF8F3] rounded-2xl p-4 sm:p-5 border border-shwe-line space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-[#B48214]" data-i18n="whoSection">
+                Contributor Details
+              </span>
+              <p class="text-xs text-[#111111]/80" data-i18n="whoHint">
+                Share your name &amp; department so we can follow up, or switch on Anonymous.
+              </p>
+            </div>
+
+            <!-- Anonymous Switch -->
+            <label class="inline-flex items-center gap-2.5 cursor-pointer select-none bg-white px-3.5 py-2 rounded-xl border border-shwe-line shadow-2xs">
+              <input
+                type="checkbox"
+                id="anonymousToggle"
+                onchange="toggleAnonymous()"
+                class="w-4 h-4 rounded accent-[#7A590C] cursor-pointer"
+              />
+              <span class="text-xs sm:text-sm font-semibold text-[#111111]" data-i18n="anonLabel">
+                Anonymous
+              </span>
+            </label>
+          </div>
+
+          <div id="employeeIdentityFields" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="employeeName" class="block text-xs sm:text-sm font-semibold text-[#111111] mb-1.5">
+                <span data-i18n="nameLabel">Name</span> <span class="text-red-600">*</span>
+              </label>
+              <input
+                type="text"
+                id="employeeName"
+                name="employeeName"
+                data-i18n-placeholder="namePlaceholder"
+                placeholder="e.g. Kyaw Zin"
+                class="w-full rounded-xl border border-shwe-line bg-white px-3.5 py-2.5 text-sm text-[#111111] placeholder:text-[#111111]/45 focus:outline-none focus:border-[#B48214] focus:ring-2 focus:ring-[#D49B1A]/25 transition"
+              />
+            </div>
+
+            <div>
+              <label for="department" class="block text-xs sm:text-sm font-semibold text-[#111111] mb-1.5">
+                <span data-i18n="deptLabel">Township</span> <span class="text-red-600">*</span>
+              </label>
+              <select
+                id="department"
+                name="department"
+                class="w-full rounded-xl border border-shwe-line bg-white px-3.5 py-2.5 text-sm text-[#111111] focus:outline-none focus:border-[#B48214] focus:ring-2 focus:ring-[#D49B1A]/25 transition"
+              >
+                <option value="" data-i18n="deptPlaceholder">-- Select Department --</option>
+                <option value="Yangon">Yangon</option>
+                <option value="Mandalay">Mandalay</option>
+                <option value="Nyipitaw">Nyipitaw</option>
+                <option value="Kyaukpadaung">Kyaukpadaung</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="anonNotice" class="hidden rounded-xl bg-[#F7ECDF] border border-[#D49B1A]/50 px-3.5 py-2.5 text-xs text-[#7A590C] font-semibold" data-i18n="anonActiveNotice">
+            Anonymous mode is ON — your submission will be recorded as "Anonymous" without personal name details.
+          </div>
+        </div>
+
+        <!-- Category & Estimated Effort Row -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label for="categorySelect" class="block text-xs sm:text-sm font-semibold text-[#111111] mb-1.5">
+              <span data-i18n="catFieldLabel">Category</span> <span class="text-red-600">*</span>
+            </label>
+            <select
+              id="categorySelect"
+              name="category"
+              onchange="syncCategoryCards(this.value)"
+              class="w-full rounded-xl border border-shwe-line bg-white px-3.5 py-2.5 text-sm font-medium text-[#111111] focus:outline-none focus:border-[#B48214] focus:ring-2 focus:ring-[#D49B1A]/25 transition"
+            >
+              <option value="" data-i18n="catPlaceholder">-- Choose Offer, System, or Service --</option>
+              <option value="Offer" data-i18n="catOptOffer">Offer — Products, Bundles &amp; Pricing</option>
+              <option value="System" data-i18n="catOptSystem">System — Workflows &amp; Tools</option>
+              <option value="Service" data-i18n="catOptService">Service — Customer Experience &amp; Care</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="effortSelect" class="block text-xs sm:text-sm font-semibold text-[#111111] mb-1.5">
+              <span data-i18n="effortFieldLabel">Estimated Effort</span> <span class="text-red-600">*</span>
+            </label>
+            <select
+              id="effortSelect"
+              name="effort"
+              class="w-full rounded-xl border border-shwe-line bg-white px-3.5 py-2.5 text-sm font-medium text-[#111111] focus:outline-none focus:border-[#B48214] focus:ring-2 focus:ring-[#D49B1A]/25 transition"
+            >
+              <option value="" data-i18n="effortPlaceholder">-- Select Effort Level --</option>
+              <option value="Low" data-i18n="effortOptLow">Low (Quick win)</option>
+              <option value="Medium" data-i18n="effortOptMedium">Medium (Moderate planning)</option>
+              <option value="High" data-i18n="effortOptHigh">High (Major project)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Idea Title -->
+        <div>
+          <label for="ideaTitle" class="block text-xs sm:text-sm font-semibold text-[#111111] mb-1.5">
+            <span data-i18n="titleFieldLabel">Idea Title</span> <span class="text-red-600">*</span>
+          </label>
+          <input
+            type="text"
+            id="ideaTitle"
+            name="ideaTitle"
+            data-i18n-placeholder="titlePlaceholder"
+            placeholder="Short, clear title — e.g. Weekend Combo Bundle"
+            class="w-full rounded-xl border border-shwe-line bg-white px-3.5 py-2.5 text-sm text-[#111111] placeholder:text-[#111111]/45 focus:outline-none focus:border-[#B48214] focus:ring-2 focus:ring-[#D49B1A]/25 transition"
+          />
+        </div>
+
+        <!-- Problem / Opportunity -->
+        <div>
+          <label for="problemOpp" class="block text-xs sm:text-sm font-semibold text-[#111111] mb-1.5">
+            <span class="inline-block px-2 py-0.5 rounded bg-[#F7ECDF] text-[#7A590C] border border-[#D49B1A]/30 text-xs font-bold" data-i18n="problemLabel">Problem / Opportunity</span>
+            <span class="text-red-600">*</span>
+          </label>
+          <p class="text-xs text-[#111111]/80 mb-1.5" data-i18n="problemHelp">
+            What challenge are we facing right now, or what growth opportunity did you notice?
+          </p>
+          <textarea
+            id="problemOpp"
+            name="problemOpp"
+            rows="3"
+            data-i18n-placeholder="problemPlaceholder"
+            placeholder="Describe the bottleneck, customer pain point, or opportunity at Shwe Zay..."
+            class="w-full rounded-xl border border-shwe-line bg-white px-3.5 py-2.5 text-sm text-[#111111] placeholder:text-[#111111]/45 focus:outline-none focus:border-[#B48214] focus:ring-2 focus:ring-[#D49B1A]/25 transition"
+          ></textarea>
+        </div>
+
+        <!-- Proposed Solution -->
+        <div>
+          <label for="proposedSolution" class="block text-xs sm:text-sm font-semibold text-[#111111] mb-1.5">
+            <span class="inline-block px-2 py-0.5 rounded bg-[#F7ECDF] text-[#7A590C] border border-[#B48214]/30 text-xs font-bold" data-i18n="solutionLabel">Proposed Solution</span>
+            <span class="text-red-600">*</span>
+          </label>
+          <p class="text-xs text-[#111111]/80 mb-1.5" data-i18n="solutionHelp">
+            How should we do it? Give practical steps or describe your idea clearly.
+          </p>
+          <textarea
+            id="proposedSolution"
+            name="proposedSolution"
+            rows="3"
+            data-i18n-placeholder="solutionPlaceholder"
+            placeholder="Explain your suggested offer, system improvement, or service step..."
+            class="w-full rounded-xl border border-shwe-line bg-white px-3.5 py-2.5 text-sm text-[#111111] placeholder:text-[#111111]/45 focus:outline-none focus:border-[#B48214] focus:ring-2 focus:ring-[#D49B1A]/25 transition"
+          ></textarea>
+        </div>
+
+        <!-- Expected Business Impact -->
+        <div>
+          <label for="expectedImpact" class="block text-xs sm:text-sm font-semibold text-[#111111] mb-1.5">
+            <span class="inline-block px-2 py-0.5 rounded bg-[#F7ECDF] text-[#7A590C] border border-[#7A590C]/30 text-xs font-bold" data-i18n="impactLabel">Expected Business Impact</span>
+            <span class="text-red-600">*</span>
+          </label>
+          <p class="text-xs text-[#111111]/80 mb-1.5" data-i18n="impactHelp">
+            How will this help Shwe Zay—more sales, faster work, fewer mistakes, or happier customers?
+          </p>
+          <textarea
+            id="expectedImpact"
+            name="expectedImpact"
+            rows="3"
+            data-i18n-placeholder="impactPlaceholder"
+            placeholder="e.g. Increase repeat orders, save 1 hour per day, improve response speed..."
+            class="w-full rounded-xl border border-shwe-line bg-white px-3.5 py-2.5 text-sm text-[#111111] placeholder:text-[#111111]/45 focus:outline-none focus:border-[#B48214] focus:ring-2 focus:ring-[#D49B1A]/25 transition"
+          ></textarea>
+        </div>
+
+        <!-- Validation Error Message Box (No alert()) -->
+        <div id="formErrorBox" class="hidden rounded-2xl bg-red-50 border border-red-200 px-4 py-3 text-xs sm:text-sm text-red-800 font-medium" role="alert"></div>
+
+        <!-- Submit & Reset Actions -->
+        <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+          <button
+            type="button"
+            onclick="resetFormFields()"
+            class="px-4 py-3 rounded-xl text-xs sm:text-sm font-semibold text-[#111111]/80 hover:text-[#7A590C] bg-[#FFF8F3] hover:bg-[#F7ECDF] border border-shwe-line transition cursor-pointer"
+            data-i18n="clearBtn"
+          >
+            Clear Form
+          </button>
+
+          <button
+            type="submit"
+            id="submitIdeaBtn"
+            class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-[#7A590C] via-[#B48214] to-[#7A590C] hover:brightness-105 active:scale-[0.99] shadow-md shadow-[#7A590C]/20 transition cursor-pointer"
+          >
+            <svg id="submitSpinner" class="hidden w-4 h-4 animate-spin text-amber-200" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+            </svg>
+            <span id="submitBtnText" data-i18n="submitBtn">Submit Idea to Shwe Zay</span>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Confirmation Receipt Card (Appears after submission) -->
+    <section id="receiptSection" class="hidden panel-enter bg-white rounded-3xl border-2 border-[#D49B1A]/50 shadow-card p-5 sm:p-7 text-[#111111]">
+      <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-5 border-b border-shwe-line">
+        <div class="flex items-start gap-3.5">
+          <div class="w-11 h-11 rounded-2xl bg-[#F7ECDF] border border-[#D49B1A]/40 text-[#7A590C] flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h3 id="receiptTitle" class="text-lg font-bold text-[#111111]" data-i18n="receiptTitle">Idea Logged!</h3>
+              <span id="receiptIdeaId" class="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-[#F7ECDF] text-[#7A590C] border border-[#D49B1A]/35">
+                ID-1001
+              </span>
+              <span id="receiptSyncBadge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#F7ECDF] text-[#7A590C] border border-[#B48214]/30">
+                Saved Locally
+              </span>
+            </div>
+            <p id="receiptSummaryMsg" class="text-xs sm:text-sm text-[#111111]/80 mt-1">
+              Thank you for contributing to Shwe Zay.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onclick="copyLatestRowTSV()"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-[#D49B1A] hover:bg-[#B48214] text-white transition cursor-pointer"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            <span id="copyRowBtnText" data-i18n="copyRowBtn">Copy Row for Google Sheet</span>
+          </button>
+          <button
+            type="button"
+            onclick="submitAnotherIdea()"
+            class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#F7ECDF] hover:bg-[#FFF8F3] border border-[#D49B1A]/40 text-[#7A590C] transition cursor-pointer"
+            data-i18n="submitAnotherBtn"
+          >
+            + Submit Another Idea
+          </button>
+        </div>
+      </div>
+
+      <!-- Formatted Sheet Row Preview -->
+      <div class="mt-4">
+        <p class="text-[11px] font-bold uppercase tracking-wider text-[#111111]/70 mb-2" data-i18n="formattedRowLabel">
+          Formatted Tracker Row (12 Columns matching Shwe Zay Idea Tracker)
+        </p>
+        <div class="overflow-x-auto rounded-2xl border border-shwe-line bg-[#FFF8F3]">
+          <table class="min-w-full text-left text-xs">
+            <thead>
+              <tr id="receiptHeaders" class="border-b border-shwe-line bg-[#F7ECDF] text-[#7A590C] font-semibold"></tr>
+            </thead>
+            <tbody>
+              <tr id="receiptRowCells" class="text-[#111111] divide-x divide-shwe-line/60"></tr>
+            </tbody>
+          </table>
+        </div>
+        <p id="copyFeedbackMsg" class="hidden mt-2 text-xs font-semibold text-[#7A590C]"></p>
+      </div>
+    </section>
+
+    <!-- Recent Submissions on This Device -->
+    <section aria-labelledby="recentHeading" class="bg-white rounded-3xl border border-shwe-line shadow-soft p-5 sm:p-7 text-[#111111]">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+        <div>
+          <h2 id="recentHeading" class="text-base sm:text-lg font-bold text-[#111111]" data-i18n="recentTitle">
+            Recent Submissions on This Device
+          </h2>
+          <p class="text-xs text-[#111111]/80" data-i18n="recentSubtitle">
+            Entries submitted on this device are listed below for quick reference.
+          </p>
+        </div>
+        <span id="submissionCountPill" class="self-start sm:self-auto px-3 py-1 rounded-full text-xs font-bold bg-[#FFF8F3] border border-shwe-line text-[#7A590C]">
+          0 Ideas
+        </span>
+      </div>
+
+      <div id="recentList" class="space-y-3"></div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="shwe-hero-bg text-amber-50/90 border-t border-amber-200/30 py-6 px-4 text-xs">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p>
+        <strong class="text-white" data-i18n="footerBrand">Shwe Zay</strong> <span data-i18n="footerPortal">· Business Development Idea Collection Portal by Peter</span>
+      </p>
+      <p class="text-amber-100/85" data-i18n="footerCategories">
+        Categories: Offer · System · Service
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // OWNER-ONLY CONFIGURATION (SHWE ZAY)
+    // Paste your deployed Google Apps Script Web App URL inside `webAppUrl` below.
+    // Employees will not see this URL or any admin/sheet setup controls in the UI.
+    // =========================================================================Don't touch this unless you are the owner of the Google Sheet and Apps Script.
+    const OWNER_APPS_SCRIPT_CONFIG = {
+      webAppUrl: "https://script.google.com/macros/s/AKfycby166Wlifh1BEczBo1LgtoKZpbTYxIxh_za4jrGcoKaqqL7sa_51o5LyhSFEtK2bXLv/exec",
+    };
+
+    /*
+    Optional Google Apps Script (Extensions -> Apps Script in your Google Sheet):
+
+    function doPost(e) {
+      try {
+        var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Idea Tracker");
+        if (!sheet) {
+          sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+        }
+        var data = JSON.parse(e.postData.contents);
+        var row = [
+          data.ideaId || "",
+          data.dateSubmitted || new Date().toISOString().slice(0, 10),
+          data.employeeName || "Anonymous",
+          data.category || "",
+          data.ideaTitle || "",
+          data.problemOpportunity || "",
+          data.proposedSolution || "",
+          data.expectedImpact || "",
+          data.estimatedEffort || "Medium",
+          data.status || "New",
+          data.priorityScore || "",
+          data.managementNotes || ""
+        ];
+        sheet.appendRow(row);
+        return ContentService
+          .createTextOutput(JSON.stringify({ ok: true, ideaId: data.ideaId }))
+          .setMimeType(ContentService.MimeType.JSON);
+      } catch (err) {
+        return ContentService
+          .createTextOutput(JSON.stringify({ ok: false, error: err.message }))
+          .setMimeType(ContentService.MimeType.JSON);
+      }
+    }
+    */
+
+    // =========================================================================
+    // SHWE ZAY IDEA SUBMISSION PORTAL — STATE & CONFIGURATION
+    // =========================================================================
+    const STORAGE_KEYS = {
+      SUBMISSIONS: 'shwe_zay_idea_submissions_v1',
+      LANG_MODE: 'shwe_zay_lang_mode_v1',
+    };
+
+    const SHEET_COLUMNS = [
+      'Idea ID',
+      'Date Submitted',
+      'Employee Name',
+      'Category',
+      'Idea Title',
+      'Problem / Opportunity',
+      'Proposed Solution',
+      'Expected Business Impact',
+      'Estimated Effort',
+      'Status',
+      'Priority Score',
+      'Management Notes',
+    ];
+
+    // Strict language dictionary: 'en' contains ONLY English; 'my' contains ONLY Burmese.
+    const TRANSLATIONS = {
+      en: {
+        pageTitle: 'Shwe Zay — Business Development Idea Portal',
+        brandName: 'Shwe Zay',
+        brandBadge: 'Private Sheet Intake',
+        brandSubtitle: 'Employee Business Development Idea Portal',
+        heroTitle: 'Share Your Ideas to Grow Shwe Zay',
+        heroSubtitle: 'Spot a sales opportunity, a smoother internal workflow, or a better customer experience? Submit one idea per entry—you can submit multiple ideas across Offer, System, and Service without opening the master sheet.',
+        categoriesTitle: '1. Choose Your Idea Category',
+        categoriesSubtitle: 'Tap a card to select it below. One employee can submit multiple ideas across all three categories.',
+        cardSelectLabel: 'Select',
+        cardSelectedLabel: 'Selected',
+        offerPill: 'OFFER',
+        offerHeading: 'Offer',
+        offerSub: 'Products, Bundles & Pricing',
+        offerDesc: 'New items, combo packages, subscriptions, promotions, or ways to attract buyers and increase revenue.',
+        offerEx: 'Ex: Combo deals, loyalty tiers, seasonal promos',
+        systemPill: 'SYSTEM',
+        systemHeading: 'System',
+        systemSub: 'Workflows & Tools',
+        systemDesc: 'Internal processes, templates, SOPs, inventory/order tracking, or automation that saves time and cuts errors.',
+        systemEx: 'Ex: Faster order checklist, stock alerts, templates',
+        servicePill: 'SERVICE',
+        serviceHeading: 'Service',
+        serviceSub: 'Customer Experience & Care',
+        serviceDesc: 'How we communicate, assist, deliver, and follow up with customers so they feel valued and come back.',
+        serviceEx: 'Ex: Quicker reply flow, helpful guidance, follow-up',
+        formTitle: '2. Submit Your Idea',
+        formSubtitle: 'Fields marked with * are required. Write clearly in English.',
+        nextIdLabel: 'Next Idea ID:',
+        whoSection: 'Contributor Details',
+        whoHint: 'Share your name & department so we can follow up, or switch on Anonymous.',
+        anonLabel: 'Anonymous',
+        anonActiveNotice: 'Anonymous mode is ON — your submission will be recorded as "Anonymous" without personal name details.',
+        nameLabel: 'Employee Name',
+        namePlaceholder: 'e.g. Kyaw Zin',
+        deptLabel: 'Department',
+        deptPlaceholder: '-- Select Department --',
+        catFieldLabel: 'Category',
+        catPlaceholder: '-- Choose Offer, System, or Service --',
+        catOptOffer: 'Offer — Products, Bundles & Pricing',
+        catOptSystem: 'System — Workflows & Tools',
+        catOptService: 'Service — Customer Experience & Care',
+        effortFieldLabel: 'Estimated Effort',
+        effortPlaceholder: '-- Select Effort Level --',
+        effortOptLow: 'Low (Quick win)',
+        effortOptMedium: 'Medium (Moderate planning)',
+        effortOptHigh: 'High (Major project)',
+        titleFieldLabel: 'Idea Title',
+        titlePlaceholder: 'Short, clear title — e.g. Weekend Combo Bundle',
+        problemLabel: 'Problem / Opportunity',
+        problemHelp: 'What challenge are we facing right now, or what growth opportunity did you notice?',
+        problemPlaceholder: 'Describe the bottleneck, customer pain point, or opportunity at Shwe Zay...',
+        solutionLabel: 'Proposed Solution',
+        solutionHelp: 'How should we do it? Give practical steps or describe your idea clearly.',
+        solutionPlaceholder: 'Explain your suggested offer, system improvement, or service step...',
+        impactLabel: 'Expected Business Impact',
+        impactHelp: 'How will this help Shwe Zay—more sales, faster work, fewer mistakes, or happier customers?',
+        impactPlaceholder: 'e.g. Increase repeat orders, save 1 hour per day, improve response speed...',
+        clearBtn: 'Clear Form',
+        submitBtn: 'Submit Idea to Shwe Zay',
+        receiptTitle: 'Idea Logged!',
+        thankYouMsg: 'Thank you for contributing to Shwe Zay.',
+        syncedBadge: 'Sent to Google Sheet',
+        localBadge: 'Saved Locally',
+        syncedSummaryPrefix: 'was sent to the Shwe Zay Idea Tracker.',
+        localSummaryPrefix: 'is saved locally. Use "Copy Row for Google Sheet" to paste directly into a row.',
+        copyRowBtn: 'Copy Row for Google Sheet',
+        copiedFeedback: 'Copied! Paste (Ctrl+V / Cmd+V) into the first empty column of your Idea Tracker row.',
+        submitAnotherBtn: '+ Submit Another Idea',
+        formattedRowLabel: 'Formatted Tracker Row (12 Columns matching Shwe Zay Idea Tracker)',
+        recentTitle: 'Recent Submissions on This Device',
+        recentSubtitle: 'Entries submitted on this device are listed below for quick reference.',
+        emptyRecent: 'No ideas submitted on this device yet. Choose Offer, System, or Service above to share the first one!',
+        effortPrefix: 'Effort:',
+        ideaSingular: 'Idea',
+        ideaPlural: 'Ideas',
+        footerBrand: 'Shwe Zay',
+        footerPortal: '· Business Development Idea Collection Portal',
+        footerCategories: 'Categories: Offer · System · Service',
+        errName: 'Please enter your Employee Name or check "Anonymous".',
+        errDept: 'Please select your Department or check "Anonymous".',
+        errCategory: 'Please choose a Category: Offer, System, or Service.',
+        errEffort: 'Please choose Estimated Effort: Low, Medium, or High.',
+        errTitle: 'Please enter an Idea Title.',
+        errProblem: 'Please fill in Problem / Opportunity.',
+        errSolution: 'Please fill in Proposed Solution.',
+        errImpact: 'Please fill in Expected Business Impact.',
+      },
+      my: {
+        pageTitle: 'ရွှေဈေး — လုပ်ငန်းဖွံ့ဖြိုးတိုးတက်ရေး အကြံပြုလွှာ',
+        brandName: 'ရွှေဈေး',
+        brandBadge: 'သီးသန့် Sheet စနစ်',
+        brandSubtitle: 'ဝန်ထမ်းများ၏ လုပ်ငန်းတိုးတက်ရေး အကြံပြုလွှာ',
+        heroTitle: 'ရွှေဈေး တိုးတက်ရေး အကြံဉာဏ်များ ပေးပို့ပါ',
+        heroSubtitle: 'အရောင်းအခွင့်အလမ်း၊ ပိုမိုမြန်ဆန်သော လုပ်ငန်းစနစ် သို့မဟုတ် ပိုကောင်းသော ဝန်ဆောင်မှုအတွေ့အကြုံကို တွေ့ရှိပါက အကြံဉာဏ်တစ်ခုလျှင် တစ်ကြောင်းနှုန်း ပေးပို့နိုင်ပါသည်။ Offer, System, Service အမျိုးအစားများစွာကိုလည်း တစ်ဦးတည်းမှ ထပ်မံပေးပို့နိုင်ပါသည်။',
+        categoriesTitle: '၁။ အကြံဉာဏ် အမျိုးအစား ရွေးချယ်ပါ',
+        categoriesSubtitle: 'အောက်ပါ ကတ်တစ်ခုခုကို နှိပ်၍ ရွေးချယ်နိုင်ပါသည်။ ဝန်ထမ်းတစ်ဦးတည်းမှ Offer, System, Service အမျိုးအစားများစွာကို ပေးပို့နိုင်ပါသည်။',
+        cardSelectLabel: 'ရွေးချယ်ရန်',
+        cardSelectedLabel: 'ရွေးချယ်ပြီး',
+        offerPill: 'OFFER',
+        offerHeading: 'ကမ်းလှမ်းချက်',
+        offerSub: 'ထုတ်ကုန်နှင့် အစီအစဉ်သစ်များ',
+        offerDesc: 'ထုတ်ကုန်သစ်များ၊ Combo Package များ၊ အထူးအစီအစဉ်များ သို့မဟုတ် ဝင်ငွေတိုးစေမည့် ကမ်းလှမ်းချက်များ။',
+        offerEx: 'ဥပမာ - Combo Deal၊ Member အစီအစဉ်၊ Promotion',
+        systemPill: 'SYSTEM',
+        systemHeading: 'စနစ်',
+        systemSub: 'လုပ်ငန်းလည်ပတ်မှုနှင့် နည်းပညာစနစ်များ',
+        systemDesc: 'အလုပ်ပိုမြန်စေပြီး အမှားနည်းစေမည့် လုပ်ငန်းစဉ်များ၊ Template များ၊ စာရင်းစနစ်များနှင့် Automation များ။',
+        systemEx: 'ဥပမာ - စစ်ဆေးရန် Checklist၊ Stock သတိပေးစနစ်',
+        servicePill: 'SERVICE',
+        serviceHeading: 'ဝန်ဆောင်မှု',
+        serviceSub: 'ဖောက်သည်အတွေ့အကြုံနှင့် ဝန်ဆောင်မှု',
+        serviceDesc: 'ဖောက်သည်များကို ဆက်ဆံပြောဆိုပုံ၊ ကူညီပံ့ပိုးပုံနှင့် စိတ်ကျေနပ်မှုရရှိစေမည့် ဝန်ဆောင်မှုများ။',
+        serviceEx: 'ဥပမာ - မြန်ဆန်သော ဖြေကြားမှု၊ Follow-up ဝန်ဆောင်မှု',
+        formTitle: '၂။ သင့်အကြံဉာဏ်ကို ဖြည့်စွက်ပေးပို့ပါ',
+        formSubtitle: '* ပါသော အကွက်များကို မဖြစ်မနေ ဖြည့်စွက်ရပါမည်။ မြန်မာဘာသာဖြင့် ရှင်းလင်းစွာ ရေးသားနိုင်ပါသည်။',
+        nextIdLabel: 'နောက်ထပ် Idea ID:',
+        whoSection: 'တင်သွင်းသူ အချက်အလက်',
+        whoHint: 'ပြန်လည်ဆက်သွယ်နိုင်ရန် အမည်နှင့် ဌာနကို ဖြည့်ပါ သို့မဟုတ် အမည်မဖော်လိုပါ ကို ရွေးချယ်ပါ။',
+        anonLabel: 'အမည်မဖော်လိုပါ',
+        anonActiveNotice: 'အမည်မဖော်လိုပါ စနစ်ကို ဖွင့်ထားပါသည် — ကိုယ်ရေးအချက်အလက် မပါဘဲ "Anonymous" ဟု သိမ်းဆည်းပါမည်။',
+        nameLabel: 'ဝန်ထမ်းအမည်',
+        namePlaceholder: 'ဥပမာ - ကျော်ဇင်',
+        deptLabel: 'ဌာန',
+        deptPlaceholder: '-- ဌာန ရွေးချယ်ပါ --',
+        catFieldLabel: 'အမျိုးအစား',
+        catPlaceholder: '-- Offer, System, Service ရွေးပါ --',
+        catOptOffer: 'ကမ်းလှမ်းချက် (Offer) — ထုတ်ကုန်နှင့် အစီအစဉ်သစ်များ',
+        catOptSystem: 'စနစ် (System) — လုပ်ငန်းလည်ပတ်မှုနှင့် နည်းပညာစနစ်များ',
+        catOptService: 'ဝန်ဆောင်မှု (Service) — ဖောက်သည်အတွေ့အကြုံ',
+        effortFieldLabel: 'ခန့်မှန်းအားထုတ်မှု',
+        effortPlaceholder: '-- အဆင့် ရွေးချယ်ပါ --',
+        effortOptLow: 'နည်းသည် (အလွယ်ကူမြန်ဆန်)',
+        effortOptMedium: 'အသင့်အတင့် (စီစဉ်မှု အနည်းငယ်လိုသည်)',
+        effortOptHigh: 'များသည် (အချိန်နှင့် အရင်းအမြစ် များနိုင်သည်)',
+        titleFieldLabel: 'အကြံဉာဏ် ခေါင်းစဉ်',
+        titlePlaceholder: 'တိုတိုရှင်းရှင်း ခေါင်းစဉ် — ဥပမာ စနေ-တနင်္ဂနွေ အထူးတွဲဖက်အစီအစဉ်',
+        problemLabel: 'ပြဿနာ / အခွင့်အလမ်း',
+        problemHelp: 'လက်ရှိ ကြုံတွေ့နေရသော ပြဿနာ သို့မဟုတ် အသုံးချနိုင်မည့် အခွင့်အလမ်းကို ဖော်ပြပါ။',
+        problemPlaceholder: 'ရွှေဈေးတွင် ကြုံတွေ့နေရသော အခက်အခဲ သို့မဟုတ် အခွင့်အလမ်းကို ဖော်ပြပါ...',
+        solutionLabel: 'အဆိုပြု ဖြေရှင်းချက်',
+        solutionHelp: 'မည်သို့ လုပ်ဆောင်သင့်ကြောင်း အဆိုပြု ဖြေရှင်းချက်ကို ရှင်းလင်းစွာ ရေးသားပါ။',
+        solutionPlaceholder: 'အဆိုပြုလိုသော ကမ်းလှမ်းချက်၊ စနစ်ပြုပြင်မှု သို့မဟုတ် ဝန်ဆောင်မှု အစီအစဉ်ကို ရေးပါ...',
+        impactLabel: 'မျှော်မှန်းထားသော လုပ်ငန်းအကျိုးသက်ရောက်မှု',
+        impactHelp: 'ဤအကြံဉာဏ်ကြောင့် ရွှေဈေးအတွက် မည်သည့် အကျိုးကျေးဇူး ရရှိနိုင်မည်ကို ဖော်ပြပါ။',
+        impactPlaceholder: 'ဥပမာ - ထပ်မံဝယ်ယူမှု တိုးလာမည်၊ နေ့စဉ် အချိန် ၁ နာရီ သက်သာမည်...',
+        clearBtn: 'ဖောင် ရှင်းလင်းရန်',
+        submitBtn: 'အကြံဉာဏ် ပေးပို့မည်',
+        receiptTitle: 'အကြံဉာဏ် မှတ်တမ်းတင်ပြီးပါပြီ',
+        thankYouMsg: 'ရွှေဈေး ဖွံ့ဖြိုးတိုးတက်ရေးအတွက် အကြံပြုပေးသည့်အတွက် ကျေးဇူးတင်ပါသည်။',
+        syncedBadge: 'Google Sheet သို့ ပို့ပြီးပါပြီ',
+        localBadge: 'ဤစက်တွင် သိမ်းဆည်းပြီးပါပြီ',
+        syncedSummaryPrefix: 'ကို ရွှေဈေး Idea Tracker သို့ ပေးပို့ပြီးပါပြီ။',
+        localSummaryPrefix: 'ကို ဤစက်တွင် သိမ်းဆည်းထားပါသည်။ Sheet တွင် တိုက်ရိုက်ထည့်ရန် "Copy Row for Google Sheet" ကို နှိပ်ပါ။',
+        copyRowBtn: 'Copy Row for Google Sheet',
+        copiedFeedback: 'ကူးယူပြီးပါပြီ။ သင့် Idea Tracker ၏ ပထမဆုံး ကွက်လပ်တွင် Paste (Ctrl+V / Cmd+V) လုပ်ပါ။',
+        submitAnotherBtn: '+ အကြံဉာဏ် ထပ်မံပေးပို့ရန်',
+        formattedRowLabel: 'Idea Tracker နှင့် ကိုက်ညီသော Row အချက်အလက် (၁၂ ကော်လံ)',
+        recentTitle: 'ဤစက်မှ မကြာသေးမီ ပေးပို့ထားသော အကြံဉာဏ်များ',
+        recentSubtitle: 'ဤစက်မှ ပေးပို့ထားသော စာရင်းကို အောက်တွင် ကြည့်ရှုနိုင်ပါသည်။',
+        emptyRecent: 'ဤစက်မှ ပေးပို့ထားသော အကြံဉာဏ် မရှိသေးပါ။ အပေါ်ရှိ Offer၊ System သို့မဟုတ် Service ကို ရွေးချယ်၍ ပထမဆုံး အကြံဉာဏ်ကို ပေးပို့ပါ။',
+        effortPrefix: 'အားထုတ်မှု:',
+        ideaSingular: 'အကြံဉာဏ်',
+        ideaPlural: 'အကြံဉာဏ်များ',
+        footerBrand: 'ရွှေဈေး',
+        footerPortal: '· လုပ်ငန်းဖွံ့ဖြိုးတိုးတက်ရေး အကြံဉာဏ်ပေးပို့ရန် စနစ်',
+        footerCategories: 'အမျိုးအစားများ - Offer · System · Service',
+        errName: 'ကျေးဇူးပြု၍ ဝန်ထမ်းအမည်ကို ထည့်သွင်းပါ သို့မဟုတ် "အမည်မဖော်လိုပါ" ကို ရွေးချယ်ပါ။',
+        errDept: 'ကျေးဇူးပြု၍ ဌာနကို ရွေးချယ်ပါ သို့မဟုတ် "အမည်မဖော်လိုပါ" ကို ရွေးချယ်ပါ။',
+        errCategory: 'ကျေးဇူးပြု၍ Offer၊ System သို့မဟုတ် Service အမျိုးအစား တစ်ခုကို ရွေးချယ်ပါ။',
+        errEffort: 'ကျေးဇူးပြု၍ ခန့်မှန်းအားထုတ်မှု အဆင့်ကို ရွေးချယ်ပါ။',
+        errTitle: 'ကျေးဇူးပြု၍ အကြံဉာဏ် ခေါင်းစဉ်ကို ထည့်သွင်းပါ။',
+        errProblem: 'ကျေးဇူးပြု၍ ပြဿနာ / အခွင့်အလမ်း ကို ဖြည့်စွက်ပါ။',
+        errSolution: 'ကျေးဇူးပြု၍ အဆိုပြု ဖြေရှင်းချက် ကို ဖြည့်စွက်ပါ။',
+        errImpact: 'ကျေးဇူးပြု၍ မျှော်မှန်းထားသော လုပ်ငန်းအကျိုးသက်ရောက်မှု ကို ဖြည့်စွက်ပါ။',
+      },
+    };
+
+    let latestFormattedRow = null;
+    let latestRecord = null;
+    let currentLangMode = 'en';
+
+    function t(key) {
+      const dict = TRANSLATIONS[currentLangMode] || TRANSLATIONS.en;
+      return dict[key] !== undefined ? dict[key] : TRANSLATIONS.en[key] || '';
+    }
+
+    // Safe localStorage helpers
+    function safeGet(key, fallback = null) {
+      try {
+        const val = localStorage.getItem(key);
+        return val !== null ? val : fallback;
+      } catch (err) {
+        return fallback;
+      }
+    }
+
+    function safeSet(key, value) {
+      try {
+        localStorage.setItem(key, value);
+      } catch (err) {
+        // Ignore storage quota / privacy mode errors gracefully
+      }
+    }
+
+    function getSubmissions() {
+      try {
+        const raw = safeGet(STORAGE_KEYS.SUBMISSIONS, '[]');
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (err) {
+        return [];
+      }
+    }
+
+    function saveSubmissions(list) {
+      safeSet(STORAGE_KEYS.SUBMISSIONS, JSON.stringify(list));
+    }
+
+    function getWebhookUrl() {
+      return typeof OWNER_APPS_SCRIPT_CONFIG !== 'undefined' && OWNER_APPS_SCRIPT_CONFIG.webAppUrl
+        ? String(OWNER_APPS_SCRIPT_CONFIG.webAppUrl).trim()
+        : '';
+    }
+
+    // Generates a high-entropy ID in the format SZF + 5 digits + 1 uppercase letter (e.g., SZF24653F)
+    function generateUniqueSzfId(existingSubmissions = null) {
+      const list = Array.isArray(existingSubmissions) ? existingSubmissions : getSubmissions();
+      const usedIds = new Set(list.map((item) => String(item?.ideaId || '').toUpperCase()));
+      const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+      const nowMix = Date.now() ^ Math.floor(performance.now() * 1000);
+
+      for (let attempt = 0; attempt < 25; attempt++) {
+        const randomBuf = new Uint32Array(2);
+        if (typeof crypto !== 'undefined' && typeof crypto.getRandomValues === 'function') {
+          crypto.getRandomValues(randomBuf);
+        } else {
+          randomBuf[0] = Math.floor(Math.random() * 0xffffffff);
+          randomBuf[1] = Math.floor(Math.random() * 0xffffffff);
+        }
+
+        const mixedNum = (randomBuf[0] ^ (nowMix + attempt * 7919)) >>> 0;
+        const fiveDigits = String(mixedNum % 100000).padStart(5, '0');
+        const letterIdx = ((randomBuf[1] >>> 0) + (mixedNum % 26) + attempt) % letters.length;
+        const trailingLetter = letters[letterIdx];
+        const candidateId = `SZF${fiveDigits}${trailingLetter}`;
+
+        if (!usedIds.has(candidateId)) {
+          return candidateId;
+        }
+      }
+
+      const fallbackDigits = String((Date.now() % 90000) + 10000).padStart(5, '0');
+      const fallbackLetter = letters[(Date.now() + list.length) % letters.length];
+      return `SZF${fallbackDigits}${fallbackLetter}`;
+    }
+
+    let upcomingIdeaId = '';
+
+    function refreshNextIdPreview(forceNew = false, existingSubmissions = null) {
+      if (forceNew || !upcomingIdeaId) {
+        upcomingIdeaId = generateUniqueSzfId(existingSubmissions);
+      }
+      const el = document.getElementById('previewIdeaId');
+      if (el) {
+        el.textContent = upcomingIdeaId;
+      }
+      return upcomingIdeaId;
+    }
+
+    // =========================================================================
+    // STRICT LANGUAGE MODE SWITCHING (EN = ONLY ENGLISH, MY = ONLY BURMESE)
+    // =========================================================================
+    function setLanguageMode(mode) {
+      currentLangMode = mode === 'my' ? 'my' : 'en';
+      safeSet(STORAGE_KEYS.LANG_MODE, currentLangMode);
+
+      const btnEn = document.getElementById('langBtnEn');
+      const btnMy = document.getElementById('langBtnMy');
+
+      if (btnEn) {
+        btnEn.className = currentLangMode === 'en'
+          ? 'px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-[#FFF8F3] text-[#7A590C] shadow-sm cursor-pointer'
+          : 'px-3 py-1.5 rounded-lg text-xs font-medium text-amber-50 hover:text-white transition cursor-pointer';
+      }
+
+      if (btnMy) {
+        btnMy.className = currentLangMode === 'my'
+          ? 'px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-[#FFF8F3] text-[#7A590C] shadow-sm cursor-pointer'
+          : 'px-3 py-1.5 rounded-lg text-xs font-medium text-amber-50 hover:text-white transition cursor-pointer';
+      }
+
+      document.title = t('pageTitle');
+      document.documentElement.lang = currentLangMode === 'my' ? 'my' : 'en';
+
+      const brandNameEl = document.getElementById('brandNameDisplay');
+      if (brandNameEl) brandNameEl.textContent = t('brandName');
+
+      const brandBadgeEl = document.getElementById('brandBadgeDisplay');
+      if (brandBadgeEl) brandBadgeEl.textContent = t('brandBadge');
+
+      document.querySelectorAll('[data-i18n]').forEach((node) => {
+        const key = node.getAttribute('data-i18n');
+        if (key) {
+          node.textContent = t(key);
+        }
+      });
+
+      document.querySelectorAll('[data-i18n-placeholder]').forEach((node) => {
+        const key = node.getAttribute('data-i18n-placeholder');
+        if (key) {
+          node.setAttribute('placeholder', t(key));
+        }
+      });
+
+      const selectedCat = document.getElementById('categorySelect')?.value || '';
+      syncCategoryCards(selectedCat);
+
+      if (latestRecord) {
+        renderReceipt(latestRecord, false);
+      }
+
+      renderRecentSubmissions();
+    }
+
+    // =========================================================================
+    // CATEGORY SELECTION & CARD HIGHLIGHTING
+    // =========================================================================
+    function selectCategory(category) {
+      const selectEl = document.getElementById('categorySelect');
+      if (selectEl) {
+        selectEl.value = category;
+      }
+      syncCategoryCards(category);
+      const formEl = document.getElementById('ideaForm');
+      if (formEl && window.innerWidth < 768) {
+        formEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function syncCategoryCards(selectedCategory) {
+      const categories = ['Offer', 'System', 'Service'];
+      categories.forEach((cat) => {
+        const card = document.getElementById(`card-${cat}`);
+        const badge = document.getElementById(`badge-${cat}`);
+        if (!card || !badge) return;
+
+        const isSelected = cat === selectedCategory;
+        if (isSelected) {
+          card.classList.remove('border-shwe-line', 'bg-white');
+          card.classList.add('border-[#D49B1A]', 'bg-[#FFF8F3]', 'ring-2', 'ring-[#D49B1A]/35');
+          badge.textContent = `${t('cardSelectedLabel')} ✓`;
+          badge.className = 'text-xs font-bold text-[#7A590C]';
+        } else {
+          card.classList.remove('border-[#D49B1A]', 'bg-[#FFF8F3]', 'ring-2', 'ring-[#D49B1A]/35');
+          card.classList.add('border-shwe-line', 'bg-white');
+          badge.textContent = t('cardSelectLabel');
+          badge.className = 'text-xs font-semibold text-[#111111]/70';
+        }
+      });
+    }
+
+    // =========================================================================
+    // ANONYMOUS TOGGLE
+    // =========================================================================
+    function toggleAnonymous() {
+      const isAnon = document.getElementById('anonymousToggle').checked;
+      const identityFields = document.getElementById('employeeIdentityFields');
+      const anonNotice = document.getElementById('anonNotice');
+      const nameInput = document.getElementById('employeeName');
+      const deptSelect = document.getElementById('department');
+
+      if (isAnon) {
+        identityFields.classList.add('hidden');
+        anonNotice.classList.remove('hidden');
+        nameInput.value = '';
+        deptSelect.value = '';
+      } else {
+        identityFields.classList.remove('hidden');
+        anonNotice.classList.add('hidden');
+      }
+    }
+
+    // =========================================================================
+    // FORM VALIDATION & SUBMISSION
+    // =========================================================================
+    function showFormError(msg) {
+      const box = document.getElementById('formErrorBox');
+      box.textContent = msg;
+      box.classList.remove('hidden');
+      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function hideFormError() {
+      const box = document.getElementById('formErrorBox');
+      box.textContent = '';
+      box.classList.add('hidden');
+    }
+
+    function formatTodayDate() {
+      const now = new Date();
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const dd = String(now.getDate()).padStart(2, '0');
+      return `${yyyy}-${mm}-${dd}`;
+    }
+
+    async function handleFormSubmit(event) {
+      event.preventDefault();
+      hideFormError();
+
+      const isAnon = document.getElementById('anonymousToggle').checked;
+      const rawName = document.getElementById('employeeName').value.trim();
+      const rawDept = document.getElementById('department').value.trim();
+      const category = document.getElementById('categorySelect').value.trim();
+      const effort = document.getElementById('effortSelect').value.trim();
+      const ideaTitle = document.getElementById('ideaTitle').value.trim();
+      const problemOpportunity = document.getElementById('problemOpp').value.trim();
+      const proposedSolution = document.getElementById('proposedSolution').value.trim();
+      const expectedImpact = document.getElementById('expectedImpact').value.trim();
+
+      if (!isAnon && !rawName) {
+        showFormError(t('errName'));
+        return;
+      }
+      if (!isAnon && !rawDept) {
+        showFormError(t('errDept'));
+        return;
+      }
+      if (!category) {
+        showFormError(t('errCategory'));
+        return;
+      }
+      if (!effort) {
+        showFormError(t('errEffort'));
+        return;
+      }
+      if (!ideaTitle) {
+        showFormError(t('errTitle'));
+        return;
+      }
+      if (!problemOpportunity) {
+        showFormError(t('errProblem'));
+        return;
+      }
+      if (!proposedSolution) {
+        showFormError(t('errSolution'));
+        return;
+      }
+      if (!expectedImpact) {
+        showFormError(t('errImpact'));
+        return;
+      }
+
+      const existing = getSubmissions();
+      const ideaId = refreshNextIdPreview(false, existing);
+      const dateSubmitted = formatTodayDate();
+      const employeeContributor = isAnon
+        ? 'Anonymous'
+        : `${rawName} (${rawDept})`;
+
+      const payload = {
+        ideaId,
+        dateSubmitted,
+        employeeName: employeeContributor,
+        category,
+        ideaTitle,
+        problemOpportunity,
+        proposedSolution,
+        expectedImpact,
+        estimatedEffort: effort,
+        status: 'New',
+        priorityScore: '',
+        managementNotes: '',
+      };
+
+      const rowArray = [
+        payload.ideaId,
+        payload.dateSubmitted,
+        payload.employeeName,
+        payload.category,
+        payload.ideaTitle,
+        payload.problemOpportunity,
+        payload.proposedSolution,
+        payload.expectedImpact,
+        payload.estimatedEffort,
+        payload.status,
+        payload.priorityScore,
+        payload.managementNotes,
+      ];
+
+      setSubmittingState(true);
+
+      let webhookAttempted = false;
+      let webhookOk = false;
+      const webhookUrl = getWebhookUrl();
+
+      if (webhookUrl) {
+        webhookAttempted = true;
+        try {
+          await fetch(webhookUrl, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload),
+          });
+          webhookOk = true;
+        } catch (err) {
+          webhookOk = false;
+        }
+      }
+
+      const record = {
+        ...payload,
+        rowArray,
+        synced: webhookOk,
+        webhookAttempted,
+        createdAt: new Date().toISOString(),
+      };
+
+      existing.unshift(record);
+      saveSubmissions(existing);
+      refreshNextIdPreview(true, existing);
+
+      setSubmittingState(false);
+      renderReceipt(record, true);
+      renderRecentSubmissions();
+      resetFormFields(true);
+    }
+
+    function setSubmittingState(isLoading) {
+      const btn = document.getElementById('submitIdeaBtn');
+      const spinner = document.getElementById('submitSpinner');
+      btn.disabled = isLoading;
+      if (isLoading) {
+        spinner.classList.remove('hidden');
+      } else {
+        spinner.classList.add('hidden');
+      }
+    }
+
+    function resetFormFields(keepCategory = false) {
+      hideFormError();
+      const isAnon = document.getElementById('anonymousToggle').checked;
+      if (!isAnon) {
+        document.getElementById('employeeName').value = '';
+        document.getElementById('department').value = '';
+      }
+      if (!keepCategory) {
+        document.getElementById('categorySelect').value = '';
+        syncCategoryCards('');
+      }
+      document.getElementById('effortSelect').value = '';
+      document.getElementById('ideaTitle').value = '';
+      document.getElementById('problemOpp').value = '';
+      document.getElementById('proposedSolution').value = '';
+      document.getElementById('expectedImpact').value = '';
+    }
+
+    function submitAnotherIdea() {
+      document.getElementById('categorySelect').value = '';
+      syncCategoryCards('');
+      document.getElementById('ideaForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // =========================================================================
+    // RECEIPT & ONE-CLICK TSV COPY
+    // =========================================================================
+    function renderReceipt(record, shouldScroll = false) {
+      latestRecord = record;
+      latestFormattedRow = record.rowArray;
+
+      const section = document.getElementById('receiptSection');
+      const titleEl = document.getElementById('receiptTitle');
+      const idBadge = document.getElementById('receiptIdeaId');
+      const syncBadge = document.getElementById('receiptSyncBadge');
+      const msg = document.getElementById('receiptSummaryMsg');
+      const headersRow = document.getElementById('receiptHeaders');
+      const cellsRow = document.getElementById('receiptRowCells');
+      const copyFeedback = document.getElementById('copyFeedbackMsg');
+
+      if (shouldScroll) {
+        copyFeedback.classList.add('hidden');
+      }
+      if (titleEl) titleEl.textContent = t('receiptTitle');
+      idBadge.textContent = record.ideaId;
+
+      if (record.synced) {
+        syncBadge.textContent = `${t('syncedBadge')} ✓`;
+        syncBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#F7ECDF] text-[#7A590C] border border-[#D49B1A]/40';
+        msg.textContent = `"${record.ideaTitle}" (${record.category}) ${t('syncedSummaryPrefix')}`;
+      } else {
+        syncBadge.textContent = t('localBadge');
+        syncBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#F7ECDF] text-[#7A590C] border border-[#B48214]/35';
+        msg.textContent = `"${record.ideaTitle}" (${record.category}) ${t('localSummaryPrefix')}`;
+      }
+
+      headersRow.innerHTML = SHEET_COLUMNS.map(
+        (col) => `<th class="px-3 py-2 whitespace-nowrap">${escapeHtml(col)}</th>`
+      ).join('');
+
+      cellsRow.innerHTML = record.rowArray
+        .map((val) => `<td class="px-3 py-2 max-w-[220px] truncate" title="${escapeHtml(String(val))}">${escapeHtml(String(val))}</td>`)
+        .join('');
+
+      section.classList.remove('hidden');
+      if (shouldScroll) {
+        section.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    function copyLatestRowTSV() {
+      if (!latestFormattedRow || !Array.isArray(latestFormattedRow)) return;
+      const tsvLine = latestFormattedRow
+        .map((val) => String(val || '').replace(/[\t\r\n]+/g, ' ').trim())
+        .join('\t');
+
+      copyTextToClipboard(tsvLine, () => {
+        const fb = document.getElementById('copyFeedbackMsg');
+        fb.textContent = t('copiedFeedback');
+        fb.classList.remove('hidden');
+      });
+    }
+
+    function copyTextToClipboard(text, onSuccess) {
+      const tempArea = document.createElement('textarea');
+      tempArea.value = text;
+      tempArea.setAttribute('readonly', '');
+      tempArea.style.position = 'fixed';
+      tempArea.style.left = '-9999px';
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      try {
+        document.execCommand('copy');
+        if (typeof onSuccess === 'function') onSuccess();
+      } catch (err) {
+        // Fallback ignored cleanly
+      }
+      document.body.removeChild(tempArea);
+    }
+
+    // =========================================================================
+    // RECENT SUBMISSIONS LIST
+    // =========================================================================
+    function renderRecentSubmissions() {
+      const listEl = document.getElementById('recentList');
+      const pillEl = document.getElementById('submissionCountPill');
+      const items = getSubmissions();
+
+      const unitLabel = items.length === 1 ? t('ideaSingular') : t('ideaPlural');
+      pillEl.textContent = `${items.length} ${unitLabel}`;
+
+      if (!items.length) {
+        listEl.innerHTML = `
+          <div class="rounded-2xl border border-dashed border-shwe-line bg-[#FFF8F3]/60 p-6 text-center text-xs sm:text-sm text-[#111111]/75">
+            ${escapeHtml(t('emptyRecent'))}
+          </div>
+        `;
+        return;
+      }
+
+      const categoryStyles = {
+        Offer: 'bg-[#F7ECDF] text-[#7A590C] border-[#D49B1A]/50',
+        System: 'bg-[#FFF8F3] text-[#7A590C] border-[#B48214]/50',
+        Service: 'bg-[#F7ECDF] text-[#7A590C] border-[#7A590C]/40',
+      };
+
+      listEl.innerHTML = items.slice(0, 8).map((item) => {
+        const badgeClass = categoryStyles[item.category] || 'bg-[#FFF8F3] text-[#7A590C] border-[#E6D6BE]';
+        return `
+          <article class="rounded-2xl border border-shwe-line bg-[#FFF8F3]/80 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="font-mono text-xs font-bold text-[#7A590C]">${escapeHtml(item.ideaId)}</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${badgeClass}">
+                  ${escapeHtml(item.category)}
+                </span>
+                <span class="text-[11px] text-[#111111]/70">${escapeHtml(item.dateSubmitted)} · ${escapeHtml(item.employeeName)}</span>
+              </div>
+              <h4 class="text-sm font-bold text-[#111111] mt-1 truncate">${escapeHtml(item.ideaTitle)}</h4>
+              <p class="text-xs text-[#111111]/80 line-clamp-1 mt-0.5">${escapeHtml(item.proposedSolution)}</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0 self-start sm:self-center">
+              <span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white border border-shwe-line text-[#111111]">
+                ${escapeHtml(t('effortPrefix'))} ${escapeHtml(item.estimatedEffort)}
+              </span>
+              <span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-[#F7ECDF] text-[#7A590C] border border-[#D49B1A]/30">
+                ${escapeHtml(item.status || 'New')}
+              </span>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      const savedLang = safeGet(STORAGE_KEYS.LANG_MODE, 'en');
+      setLanguageMode(savedLang);
+      refreshNextIdPreview(true);
+      renderRecentSubmissions();
+    });
+  </script>
+</body>
+</html>
