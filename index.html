@@ -598,50 +598,11 @@
   <script>
     // =========================================================================
     // OWNER-ONLY CONFIGURATION (SHWE ZAY)
-    // Paste your deployed Google Apps Script Web App URL inside `webAppUrl` below.
-    // Employees will not see this URL or any admin/sheet setup controls in the UI.
     // =========================================================================Don't touch this unless you are the owner of the Google Sheet and Apps Script.
     //လုံးဝမထိပါနဲ့ ကမ္ဘာပေါ်မှာ ကိုပီတာ တစ်ဦးထဲပဲ ထိခွင့်ရှိသည်။ မရေနှင့် :)
     const OWNER_APPS_SCRIPT_CONFIG = {
       webAppUrl: "https://script.google.com/macros/s/AKfycby166Wlifh1BEczBo1LgtoKZpbTYxIxh_za4jrGcoKaqqL7sa_51o5LyhSFEtK2bXLv/exec",
     };
-
-    /*
-    Optional Google Apps Script (Extensions -> Apps Script in your Google Sheet):
-
-    function doPost(e) {
-      try {
-        var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Idea Tracker");
-        if (!sheet) {
-          sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
-        }
-        var data = JSON.parse(e.postData.contents);
-        var row = [
-          data.ideaId || "",
-          data.dateSubmitted || new Date().toISOString().slice(0, 10),
-          data.employeeName || "Anonymous",
-          data.category || "",
-          data.ideaTitle || "",
-          data.problemOpportunity || "",
-          data.proposedSolution || "",
-          data.expectedImpact || "",
-          data.estimatedEffort || "Medium",
-          data.status || "New",
-          data.priorityScore || "",
-          data.managementNotes || ""
-        ];
-        sheet.appendRow(row);
-        return ContentService
-          .createTextOutput(JSON.stringify({ ok: true, ideaId: data.ideaId }))
-          .setMimeType(ContentService.MimeType.JSON);
-      } catch (err) {
-        return ContentService
-          .createTextOutput(JSON.stringify({ ok: false, error: err.message }))
-          .setMimeType(ContentService.MimeType.JSON);
-      }
-    }
-    */
-
     // =========================================================================
     // SHWE ZAY IDEA SUBMISSION PORTAL — STATE & CONFIGURATION
     // =========================================================================
